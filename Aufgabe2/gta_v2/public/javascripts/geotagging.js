@@ -30,7 +30,7 @@ var GEOLOCATION_API = {
 
 // This is the real API.
 // If there are problems with it, comment out the line.
-GEOLOCATION_API = navigator.geolocation;
+//GEOLOCATION_API = navigator.geolocation;
 
 /**
   * A class to help using the HTML5 Geolocation API.
@@ -140,8 +140,32 @@ class MapManager {
  * It is called once the page has been fully loaded.
  */
 // ... your code here ...
+function updateLocation() {
+    LocationHelper.findLocation((locationHelper) => {
+        document.getElementById("latitudeinput").value = locationHelper.latitude;
+        document.getElementById("longitudeinput").value = locationHelper.longitude;
 
-// Wait for the page to fully load its DOM content, then call updateLocation
+        document.getElementById("hiddenLatitude").value = locationHelper.latitude;
+        document.getElementById("hiddenLongitude").value = locationHelper.longitude;
+
+        const mapView = document.getElementById("mapView");
+        if (mapView) {
+            const mapCaption = mapView.nextElementSibling;
+            mapView.remove();
+            if (mapCaption) {
+                mapCaption.remove();
+            }
+        }
+
+        const mapManager = new MapManager();
+        mapManager.initMap(locationHelper.latitude, locationHelper.longitude);
+        mapManager.updateMarkers(locationHelper.latitude, locationHelper.longitude);
+    });
+}
+
+   
+
+    // Wait for the page to fully load its DOM content, then call updateLocation
 document.addEventListener("DOMContentLoaded", () => {
-    alert("Please change the script 'geotagging.js'");
+   updateLocation()
 });

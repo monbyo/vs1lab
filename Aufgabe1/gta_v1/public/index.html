@@ -5,6 +5,14 @@
 <html lang="en">
 
 <head>
+        <!-- Leaflet CSS and JavaScript (in this order) -->
+    <link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GeoTagApp</title>
@@ -29,10 +37,10 @@
             <form id="tag-form" action="/tagging" method="post">
                 <fieldset>
                     <legend>Add a new Geotag!</legend>
-                <label for "latitude">Latidude:</label>
-                <input type ="text" id="latidudeinput" placeholder="48,99" readonly >
-                <label for "longitude">Longitude:</label>
-                <input type ="text" id="longitude" placeholder="81,4" readonly>
+                <label for "latitudeinput">Latidude:</label>
+                <input type ="text" id="latitudeinput" placeholder="48,99" readonly >
+                <label for "longitudeinput">Longitude:</label>
+                <input type ="text" id="longitudeinput" placeholder="81,4" readonly>
                 <label for "name">Name:</label>
                 <input type ="text" id="name" placeholder="e.g HKA" maxlength="10" required>
                 <label for "hashtag">Hashtag: </label>
@@ -59,8 +67,8 @@
                     <label for "searchterm">Search term or keywords:</label>
                     <input type="text" id="searchinput" placeholder="e.g. Berlin">
                     
-                    <input type="hidden" id="hiddenlatitude" value="48.145">
-                    <input type="hidden" id="hiddenlongitude" value="9.592">
+                    <input type="hidden" id="hiddenLatitude" value="48.145">
+                    <input type="hidden" id="hiddenLongitude" value="9.592">
                     
                     <input type="button" value="Search" id="SearchButton">
                 </fieldset>
@@ -88,6 +96,12 @@
     <footer class="footer">
         <span>(c) 2026 HKA_IWI_VSYS</span>
     </footer>
+
+    <!-- Load JavaScripts
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="./javascripts/geotagging.js"></script>
+
 </body>
 
 </html>
