@@ -23,10 +23,82 @@
  * - The proximity constrained is the same as for 'getNearbyGeoTags'.
  * - Keyword matching should include partial matches from name or hashtag fields. 
  */
+
 class InMemoryGeoTagStore{
+    #geotags = []; //leerer Array um Geotags zu speichern, #privat  
 
-    // TODO: ... your code here ...
+    
 
+    //kein function Schlüsselwort innerhalb Klasse nötig
+     addGeoTag(geotag){
+        this.#geotags= this.#geotags.push(geotag) // neuer Geotag an den Array gehängt (keyword push)
+    }
+
+    //Geotag entfernen anhand Name 
+     removeGeoTag(name){
+        // findIndex sucht nach einem gültigen Index --> wenn nicht gefunden dann -1 zurückgegeben
+        const geotagsIndex=this.#geotags.findIndex((tag) => tag.name === name); 
+        if (geotagsIndex!==-1){ //wenn Index ein gültiger Index ist (also nicht -1 entspricht) 
+            this.#geotags.splice(geotagsIndex,1)//an dem Index ein Element entfernen (index, Anzahl Elemente)
+        }
+    } 
+
+    //gibt alle Geotags in der Nähe eines Standorts aus 
+     getNearbyGeoTags(location, radius){ //radius = Umkreis in km 
+
+        //werte von eingabe location --> umwandeln in Zahlen 
+        const lat1 = Number(location.latitude); 
+        const long1 = Number(location.longitude);  
+        
+        //number stellt sicher, dass es Zahl ist??
+       const maxDistance = Number(radius); 
+
+    
+    
+        //Array filtern nach Geotags, die <=Radius sind (innerhalb Umkreis)
+        const tagsProximity = this.#geotags.filter((tag)=> { 
+                const lat2 = Number(tag.latitude); //Breitengrad des einzelnen Geotag im Array 
+                const long2 = Number(tag.longitude); 
+           
+               const distance  = this.#distanceBetwGeotag(lat1,long1,lat2,long2);
+
+               return distance<= maxDistance; //gibt nur alle Werte im Array aus, die innerhalb des Radius sind 
+
+        
+        }); 
+
+         return tagsProximity; //gibt den gefilterten Array zurück 
+    
+        
+    }
+
+    // gibt alle Geotags zurück, 
+    //  die in der Nähe einer Location liegen und mit Schlüsselwort übereinstimmt (auch Teil davon)
+     searchNearbyGeoTags(location, keyword){
+        const nearbyGeotags = this.getNearbyGeoTags(location); //ruft Methode auf um geotag in Nähe zu finden 
+
+        const keywordNew = keyword.toLowercase(); //setzt alles lowercase zum vergleich
+
+       const filteredGeotags = nearbyGeotags.filter((tag)=>{
+        const nameMatch = (tag.name).toLowercase().includes(keywordNew); //includes prüft ob teilstring in keyword enthalten ist 
+        const hashMatch = (tag.hashtag).toLowercase().includes(keywordNew); 
+
+        //Fälle wenn keyword leer? (tag.name ?? '') ?
+
+        return nameMatch || hashMatch; //Filterung nach name und hashtag --> nur die werte die true haben bleiben in Array 
+
+     })
+    }
+   
+
+    //Hilfsmethode: berechnet die Entfernung zwischer zwei Geotags 
+    #distanceBetwGeotag(lat1,long1,lat2,long2){
+        const disLat = lat1-lat2 * 111; //ungefähre Anzahl an km pro Breitengrad
+        const disLong = long1-long2 * 73; //Anzahl km pro Längengrad (Abstand)
+
+        return Math.sqrt(disLat*disLat + disLong*disLong); //damit Vergleich mit Radius möglich ist 
+    }
+    
 }
 
 module.exports = InMemoryGeoTagStore

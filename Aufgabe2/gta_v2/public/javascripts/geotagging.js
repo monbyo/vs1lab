@@ -11,7 +11,7 @@ console.log("The geoTagging script is going to start...");
 
 // Here the API used for geolocations is selected
 // The following declaration is a 'mockup' that always works and returns a fixed position.
-const GEOLOCATION_API = {
+var GEOLOCATION_API = { //var statt const für locationzugriff 
     getCurrentPosition(onsuccess) {
         onsuccess({
             "coords": {
