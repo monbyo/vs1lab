@@ -43,6 +43,7 @@ app.use(express.urlencoded({ extended: false }));
  */
 
 // TODO: ... your code here ...
+app.use(express.static(path.join(__dirname, 'public'))); //vermittelt Server das alle Datein im ordner public/ direkt vom Browser aufgerufen werden können (z.B. index.html) --> localhost:3000/index.html
 
 // Set dedicated script for routing
 app.use('/', indexRouter);

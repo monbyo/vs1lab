@@ -31,7 +31,7 @@ class InMemoryGeoTagStore{
 
     //kein function Schlüsselwort innerhalb Klasse nötig
      addGeoTag(geotag){
-        this.#geotags= this.#geotags.push(geotag) // neuer Geotag an den Array gehängt (keyword push)
+        this.#geotags.push(geotag) // neuer Geotag an den Array gehängt (keyword push)
     }
 
     //Geotag entfernen anhand Name 
@@ -74,27 +74,32 @@ class InMemoryGeoTagStore{
 
     // gibt alle Geotags zurück, 
     //  die in der Nähe einer Location liegen und mit Schlüsselwort übereinstimmt (auch Teil davon)
-     searchNearbyGeoTags(location, keyword){
-        const nearbyGeotags = this.getNearbyGeoTags(location); //ruft Methode auf um geotag in Nähe zu finden 
+     searchNearbyGeoTags(location, radius, keyword){
+        const nearbyGeotags = this.getNearbyGeoTags(location, radius); //ruft Methode auf um geotag in Nähe zu finden 
 
-        const keywordNew = keyword.toLowercase(); //setzt alles lowercase zum vergleich
+        if (!keyword) {
+            return nearbyGeotags; //wenn kein keyword angegeben, dann alle Geotags in der Nähe zurückgeben
+        }
+
+        const keywordNew = keyword.toLowerCase(); //setzt alles lowercase zum vergleich
 
        const filteredGeotags = nearbyGeotags.filter((tag)=>{
-        const nameMatch = (tag.name).toLowercase().includes(keywordNew); //includes prüft ob teilstring in keyword enthalten ist 
-        const hashMatch = (tag.hashtag).toLowercase().includes(keywordNew); 
+        const nameMatch = (tag.name).toLowerCase().includes(keywordNew); //includes prüft ob teilstring in keyword enthalten ist 
+        const hashMatch = (tag.hashtag).toLowerCase().includes(keywordNew); 
 
         //Fälle wenn keyword leer? (tag.name ?? '') ?
 
         return nameMatch || hashMatch; //Filterung nach name und hashtag --> nur die werte die true haben bleiben in Array 
 
-     })
-    }
+     });
+        return filteredGeotags;
+        }
    
 
     //Hilfsmethode: berechnet die Entfernung zwischer zwei Geotags 
     #distanceBetwGeotag(lat1,long1,lat2,long2){
-        const disLat = lat1-lat2 * 111; //ungefähre Anzahl an km pro Breitengrad
-        const disLong = long1-long2 * 73; //Anzahl km pro Längengrad (Abstand)
+        const disLat = (lat1-lat2) * 111; //ungefähre Anzahl an km pro Breitengrad
+        const disLong = (long1-long2) * 73; //Anzahl km pro Längengrad (Abstand)
 
         return Math.sqrt(disLat*disLat + disLong*disLong); //damit Vergleich mit Radius möglich ist 
     }
