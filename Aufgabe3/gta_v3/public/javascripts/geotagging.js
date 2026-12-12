@@ -43,30 +43,30 @@ var GEOLOCATION_API = {
  */
 // ... your code here ...
 
-function updateLocation() {
-    const latInput = document.getElementById("latitudeinput");
-    const lngInput = document.getElementById("longitudeinput");
-    const hiddenLat = document.getElementById("hiddenLatitude");
-    const hiddenLng = document.getElementById("hiddenLongitude");
+function updateLocation() { // Die Funktion updateLocation wird aufgerufen, um die aktuelle Position zu ermitteln und die Karte zu aktualisieren
+    const latInput = document.getElementById("latitudeinput"); 
+    const lngInput = document.getElementById("longitudeinput"); 
+    const hiddenLat = document.getElementById("hiddenLatitude"); 
+    const hiddenLng = document.getElementById("hiddenLongitude"); 
 
-    const mapElement = document.getElementById("map");
-    const tags = mapElement && mapElement.dataset.tags
-        ? JSON.parse(mapElement.dataset.tags)
-        : [];
+    const mapElement = document.getElementById("map"); // Das Element, das die Tags enthält, abrufen
+    const tags = mapElement && mapElement.dataset.tags // Sicherstellen, dass das Element existiert und die Tags im Dataset vorhanden sind
+        ? JSON.parse(mapElement.dataset.tags) // Die Tags aus dem Dataset parsen (JSON.parse) und in ein Array umwandeln
+        : []; // Wenn das Element nicht existiert oder keine Tags vorhanden sind, ein leeres Array verwenden
 
-    const setupMap = (lat, lng) => {
-        const mapView = document.getElementById("mapView");
+    const setupMap = (lat, lng) => { // Eine Funktion, um die Karte mit den gegebenen Koordinaten einzurichten
+        const mapView = document.getElementById("mapView"); // Das Element, das die Karte enthält, abrufen
         if (mapView) {
-            const mapCaption = mapView.nextElementSibling;
-            mapView.remove();
-            if (mapCaption) {
-                mapCaption.remove();
+            const mapCaption = mapView.nextElementSibling; // Caption aufrufwn
+            mapView.remove(); 
+            if (mapCaption) { // Sicherstellen, dass das Caption-Element existiert
+                mapCaption.remove(); // Das Caption-Element entfernen, um die Karte zu aktualisieren
             }
         }
 
-        const mapManager = new MapManager();
-        mapManager.initMap(lat, lng);
-        mapManager.updateMarkers(lat, lng, tags);
+        const mapManager = new MapManager(); // Eine neue Instanz von MapManager erstellen, um die Karte zu verwalten
+        mapManager.initMap(lat, lng); // Die Karte mit den gegebenen Koordinaten initialisieren
+        mapManager.updateMarkers(lat, lng, tags); // Die Marker auf der Karte aktualisieren, basierend auf den gegebenen Koordinaten und den Tags
     };
 
     // Nur suchen, wenn noch keine Koordinaten eingetragen sind
@@ -75,13 +75,13 @@ function updateLocation() {
         return;
     }
 
-    LocationHelper.findLocation((locationHelper) => {
+    LocationHelper.findLocation((locationHelper) => { // Die Funktion findLocation wird aufgerufen, um die aktuelle Position zu ermitteln
         document.getElementById("latitudeinput").value = locationHelper.latitude;
         document.getElementById("longitudeinput").value = locationHelper.longitude;
 
         document.getElementById("hiddenLatitude").value = locationHelper.latitude;
         document.getElementById("hiddenLongitude").value = locationHelper.longitude;
 
-        setupMap(locationHelper.latitude, locationHelper.longitude);
+        setupMap(locationHelper.latitude, locationHelper.longitude); // Die Karte mit den ermittelten Koordinaten einrichten
     });
 }
