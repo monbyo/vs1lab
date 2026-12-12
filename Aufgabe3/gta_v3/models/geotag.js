@@ -9,9 +9,19 @@
  * A class representing geotags.
  * GeoTag objects should contain at least all fields of the tagging form.
  */
+
+
 class GeoTag {
 
-    // TODO: ... your code here ...
+    //Inhalte von Tagging Formular -> Konstruktor zum erstellen von Geotag -> nimmt immer die aktuellen Werte
+    
+    constructor(latitude,longitude,name,hashtag){
+    
+        this.latitude=latitude;
+        this.longitude=longitude;
+        this.name=name;
+        this.hashtag=hashtag;
+    }
     
 }
 
