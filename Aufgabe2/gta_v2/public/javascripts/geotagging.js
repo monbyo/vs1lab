@@ -140,33 +140,28 @@ class MapManager {
  * It is called once the page has been fully loaded.
  */
 // ... your code here ...
-function updateLocation () {
-    LocationHelper.findLocation((locationHelper) => { //weil findlocation eine staische Mehode ist, direkt über Klassenname aufrufen.
-       //Eingabefelder finden und mit den Werten aus locationHelper befüllen
-        document.getElementById("latitude").value = locationHelper.latitude;
-        document.getElementById("longitude").value = locationHelper.longitude;
+function updateLocation() {
+    LocationHelper.findLocation((locationHelper) => {
+        document.getElementById("latitudeinput").value = locationHelper.latitude;
+        document.getElementById("longitudeinput").value = locationHelper.longitude;
 
         document.getElementById("hiddenLatitude").value = locationHelper.latitude;
         document.getElementById("hiddenLongitude").value = locationHelper.longitude;
 
-        //MapManager initialisieren und Karte mit Markern aktualisieren
-        const mapManager = new MapManager(); //neue Instanz der Klasse MapManager erstellen
-        mapManager.initMap(locationHelper.latitude, locationHelper.longitude); //Karte initialisieren
-        mapManager.updateMarkers(locationHelper.latitude, locationHelper.longitude); //Marker aktualisieren
-
-        const mapView = document.getElementById("mapView"); //Zeiger auf Bild und Beschriftung speichern damit ich sie später mit DOM löschen kann 
+        const mapView = document.getElementById("mapView");
         if (mapView) {
-            const mapCaption = mapView.nextElementSibling; //das nächste Element nach mapView ist die Caption 
-            mapView.remove(); //Bild löschen
+            const mapCaption = mapView.nextElementSibling;
+            mapView.remove();
             if (mapCaption) {
-                mapCaption.remove(); //Caption löschen
+                mapCaption.remove();
             }
-            //waum überhaupt über javaScript löschen und nicht einfach in html?
-            //Wenn der Nutzer JavaScript deaktiviert hat oder die Standortabfrage ableht bleibt Platzhalter Bild stehen staat einen weißen Kasten. Wenn JavaScript aktiv ist und Standortabfrage erfolgreich, wird das Bild durch die Karte ersetzt.
         }
-    
+
+        const mapManager = new MapManager();
+        mapManager.initMap(locationHelper.latitude, locationHelper.longitude);
+        mapManager.updateMarkers(locationHelper.latitude, locationHelper.longitude);
     });
- }
+}
 
    
 
