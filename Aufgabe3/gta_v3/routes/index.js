@@ -49,12 +49,14 @@ GeoTagExamples.populateStore(store); //füllt den store mit den Beispielen aus g
 
 // TODO: extend the following route example if necessary
 router.get('/', (req, res) => {
-  res.render('index', { 
-    taglist: []
+  res.render('index', {
+    taglist: [],
     latitude: '',
     longitude: ''
+  });
+});
 
-  }) //Damit index.ejs beim erstenAufruf nicht anstürzt wenn latiude und longitude noch nicht gesetzt sind (undefined) --> leere Strings übergeben
+  //Damit index.ejs beim erstenAufruf nicht anstürzt wenn latiude und longitude noch nicht gesetzt sind (undefined) --> leere Strings übergeben
   
   /**
  * Route '/tagging' for HTTP 'POST' requests.
@@ -72,19 +74,18 @@ router.get('/', (req, res) => {
  */
 
 // TODO:
-// 
-router.post('/tagging', (req,res) => {
-const {latitude, longitude, name, hashtag } =req.body; //
-  const geoTag = new GeoTag(latitude, longitude, name, hashtag); // neues Geotag Objekt mit den Werten aus dem Formular erstellen
-  store.addGeoTag(geoTag); //in store speichern
 
-  const nearbyTags = store.getNearbyGeoTags({latitude, longitude}, 10); //alle Geotags in der Nähe des neuen Geotags suchen Umkreis 10km
-  res.render('index', { 
-    taglist: nearbyTags, //alle Geotags in der Nähe an index.ejs übergeben
-    latitude: latitude, //latitude und longitude an index.ejs übergeben damit Karte auf den neuen Geotag zentriert wird
+router.post('/tagging', (req, res) => {
+  const { latitude, longitude, name, hashtag } = req.body;
+  const geoTag = new GeoTag(latitude, longitude, name, hashtag);
+  store.addGeoTag(geoTag);
+
+  const nearbyTags = store.getNearbyGeoTags({ latitude, longitude }, 10);
+  res.render('index', {
+    taglist: nearbyTags,
+    latitude: latitude,
     longitude: longitude
   });
-
 });
 
 /**
@@ -104,19 +105,24 @@ const {latitude, longitude, name, hashtag } =req.body; //
  */
 
 // TODO: ... your code here ...
-if (searchterm) {
-const filteredTags = store.searchNearbyGeoTags({ latitude, longitude }, 10, searchterm);
-  res.render('index', { 
-    taglist: filteredTags,
-    latitude: latitude,
-    longitude: longitude
-  });
-} else {
-  const nearbyTags = store.getNearbyGeoTags({latitude, longitude}, 10);
-  res.render('index', { 
-    taglist: nearbyTags,
-    latitude: latitude,
-    longitude: longitude
-  });
-}
-module.exports = router;
+router.post('/discovery', (req, res) => { 
+  const { latitude, longitude, searchterm } = req.body;
+
+  if (searchterm) {
+    const filteredTags = store.searchNearbyGeoTags({ latitude, longitude }, 10, searchterm);
+    res.render('index', {
+      taglist: filteredTags,
+      latitude: latitude,
+      longitude: longitude
+    });
+  } else {
+    const nearbyTags = store.getNearbyGeoTags({ latitude, longitude }, 10);
+    res.render('index', {
+      taglist: nearbyTags,
+      latitude: latitude,
+      longitude: longitude
+    });
+  }
+});
+ 
+module.exports = router; // Export the router object to be used in other parts of the application

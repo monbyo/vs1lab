@@ -40,4 +40,5 @@ class GeoTagExamples {
         });
 }
 
-module.exports = GeoTagExamples;
+}
+module.exports = GeoTagExamples; // Export the GeoTagExamples class to be used in other parts of the application
