@@ -11,11 +11,14 @@
  * TODO: populate your InMemoryGeoTagStore with these tags
  * 
  */
+const GeoTag = require('./geotag');
+
 class GeoTagExamples {
     /**
      * Provides some geoTag data
      */
     static get tagList() {
+        
         return [
             ['Castle', 49.013790, 8.404435, '#sight'],
             ['IWI', 49.013790, 8.390071, '#edu'],
@@ -30,6 +33,11 @@ class GeoTagExamples {
             ['Building K', 49.013190, 8.392090, '#campus'],
         ];
     }
+    static populateStore(store) {
+        this.tagList.forEach((tag) => {
+            const geotag = new GeoTag(tag[1], tag[2], tag[0], tag[3]); //Damit name, latitude, longitude und hashtag in der richtigen Reihenfolge an den Konstruktor übergeben werden
+            store.addGeoTag(geotag);
+        });
 }
 
 module.exports = GeoTagExamples;
